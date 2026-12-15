@@ -1,0 +1,8 @@
+.pantalla { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+h1 { color: var(--vino); margin: 0; }
+.error { color: #b91c1c; font-weight: 600; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: var(--sombra); }
+th, td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
+th { background: #f3f4f6; color: var(--vino); }
+.acciones { display: flex; gap: .5rem; white-space: nowrap; }

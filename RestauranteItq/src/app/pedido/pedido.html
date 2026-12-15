@@ -1,0 +1,47 @@
+<section class="pedido">
+  <h1>🛒 Tu pedido</h1>
+
+  @if (confirmado(); as p) {
+    <div class="ok">
+      <h2>Pedido #{{ p.id }} enviado</h2>
+      <p>Mesa {{ p.mesa }} · Estado: <b>{{ p.estado }}</b></p>
+      <p class="total">Total: <strong>{{ p.total | currency }}</strong></p>
+      <a routerLink="/carta" class="btn" (click)="confirmado.set(null)">Pedir algo más</a>
+    </div>
+  } @else if (carrito.items().length === 0) {
+    <p>Aún no has agregado platos.</p>
+    <a routerLink="/carta" class="btn">Ir a la carta</a>
+  } @else {
+    <ul class="lineas">
+      @for (i of carrito.items(); track i.plato.id) {
+        <li>
+          <span class="nombre">{{ i.plato.nombre }}</span>
+          <span class="cantidad">
+            <button type="button" aria-label="Quitar uno" (click)="carrito.cambiar(i.plato.id, -1)">−</button>
+            {{ i.cantidad }}
+            <button type="button" aria-label="Agregar uno" (click)="carrito.cambiar(i.plato.id, 1)">+</button>
+          </span>
+          <span class="subtotal">{{ i.plato.precio * i.cantidad | currency }}</span>
+          <button type="button" class="x" aria-label="Eliminar plato" (click)="carrito.quitar(i.plato.id)">✕</button>
+        </li>
+      }
+    </ul>
+
+    <p class="total">Total: <strong>{{ carrito.total() | currency }}</strong></p>
+
+    <p class="mesa-info">
+      @if (carrito.mesa()) { Se enviará a la <b>mesa {{ carrito.mesa() }}</b> }
+      @else { Sin mesa: escanea el QR de tu mesa }
+    </p>
+
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+    <div class="acciones">
+      <button type="button" class="btn" (click)="enviar()" [disabled]="enviando() || !carrito.mesa()">
+        {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
+      </button>
+      <button type="button" class="btn btn-sec" (click)="carrito.vaciar()">Vaciar</button>
+      <a routerLink="/carta" class="btn btn-sec">Seguir pidiendo</a>
+    </div>
+  }
+</section>

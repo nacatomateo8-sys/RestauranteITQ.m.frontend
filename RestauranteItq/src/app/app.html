@@ -1,0 +1,32 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">🍽️ Restaurante ITQ</a>
+
+  <div class="enlaces">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/carta" routerLinkActive="activo">Carta</a>
+    <a routerLink="/pedido" routerLinkActive="activo">Pedido @if (carrito.cantidad() > 0) { ({{ carrito.cantidad() }}) }</a>
+        @if (auth.tieneRol('Administrador')) {
+      <a routerLink="/panel" routerLinkActive="activo">Panel</a>
+      <a routerLink="/admin/platos" routerLinkActive="activo">Nuevo plato</a>
+      <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
+      <a routerLink="/admin/platos" routerLinkActive="activo">Platos</a>
+    }
+    @if (auth.tieneRol('Mesero')) {
+      <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
+    }
+    @if (auth.tieneRol('Cocina')) {
+      <a routerLink="/cocina" routerLinkActive="activo">Cocina</a>
+    }
+  </div>
+
+  <div class="sesion">
+    @if (auth.usuario(); as u) {
+      <span class="saludo">👤 {{ u.nombre }}</span>
+      <button type="button" class="btn btn-sec" (click)="salir()">Salir</button>
+    } @else {
+      <a routerLink="/login" class="btn">Entrar</a>
+    }
+  </div>
+</nav>
+
+<router-outlet />

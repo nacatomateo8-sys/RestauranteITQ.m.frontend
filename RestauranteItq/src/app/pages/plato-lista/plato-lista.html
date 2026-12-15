@@ -1,0 +1,35 @@
+<main class="pantalla">
+  <header>
+    <h1>🍝 Platos</h1>
+    <a routerLink="/admin/platos/nuevo" class="btn">+ Nuevo plato</a>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @if (cargando()) {
+    <p>Cargando…</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>#</th><th>Nombre</th><th>Descripción</th><th>Precio</th><th>Categoría</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (p of platos(); track p.id) {
+          <tr>
+            <td>{{ p.id }}</td>
+            <td><strong>{{ p.nombre }}</strong></td>
+            <td>{{ p.descripcion }}</td>
+            <td>{{ p.precio | currency }}</td>
+            <td>{{ p.categoria ?? p.categoriaId }}</td>
+            <td class="acciones">
+              <a [routerLink]="['/admin/platos', p.id]" class="btn btn-sec">Editar</a>
+              <button type="button" class="btn btn-sec" (click)="eliminar(p)">Eliminar</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">No hay platos registrados.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>

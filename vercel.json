@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "dist/RestauranteItq/browser",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

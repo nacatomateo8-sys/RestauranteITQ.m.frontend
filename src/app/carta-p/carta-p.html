@@ -1,0 +1,22 @@
+<section class="pagina">
+  <header class="carta-cabecera">
+    <h1>🍴 Nuestra Carta</h1>
+    <a routerLink="/" class="btn btn-sec">← Volver al inicio</a>
+  </header>
+  @if (carrito.mesa()) {
+    <p class="mesa">Mesa {{ carrito.mesa() }}</p>
+  }
+  <div class="carta">
+    @for (p of platos(); track p.id) {
+      <article class="plato">
+        <div class="foto">🍽️</div>
+        <h2>{{ p.nombre }}</h2>
+        @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
+        <strong>{{ p.precio | currency }}</strong>
+        <button type="button" class="btn" (click)="carrito.agregar(p)">Agregar al pedido</button>
+      </article>
+    } @empty {
+      <p class="vacio">No hay platos disponibles.</p>
+    }
+  </div>
+</section>

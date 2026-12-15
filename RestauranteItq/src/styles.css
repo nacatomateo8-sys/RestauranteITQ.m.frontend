@@ -1,0 +1,83 @@
+:root {
+  --naranja: #f97316;
+  --naranja-oscuro: #c2410c;
+  --vino: #7c2d12;
+  --crema: #fff7ed;
+  --texto: #1f2937;
+  --gris: #6b7280;
+  --sombra: 0 10px 30px rgba(124, 45, 18, .12);
+  --degradado: linear-gradient(135deg, #fb923c, #ea580c);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 10% 0%, #ffedd5 0, transparent 40%),
+    radial-gradient(circle at 100% 30%, #fed7aa55 0, transparent 40%),
+    #fffaf5;
+  background-attachment: fixed;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; }
+
+::selection { background: var(--naranja); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--naranja); border-radius: 10px; }
+::-webkit-scrollbar-track { background: var(--crema); }
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .7rem 1.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: var(--degradado);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, .35);
+  transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(234, 88, 12, .45);
+}
+.btn:active:not(:disabled) { transform: translateY(0); }
+.btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+
+.btn-sec {
+  color: var(--naranja-oscuro);
+  background: #fff;
+  border-color: var(--naranja);
+  box-shadow: none;
+}
+.btn-sec:hover:not(:disabled) {
+  background: var(--naranja);
+  color: #fff;
+}
+
+/* Animaciones */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+.plato, .item, .tarjeta, .pedido, .cajas div {
+  animation: aparecer .5s ease both;
+}

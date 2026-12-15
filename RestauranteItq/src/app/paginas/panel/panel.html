@@ -1,0 +1,10 @@
+<main class="panel">
+  <h1>Panel del administrador</h1>
+  <p>Bienvenido, {{ auth.usuario()?.nombre }}. Rol: <strong>{{ auth.rol() }}</strong></p>
+
+  <div class="accesos">
+    <a routerLink="/reporte" class="acceso"><span>📊</span><strong>Reporte del día</strong></a>
+    <a routerLink="/admin/platos" class="acceso"><span>🍝</span><strong>Nuevo plato</strong></a>
+    <a routerLink="/admin/platos" class="acceso"><span>🍝</span><strong>Platos</strong></a>
+  </div>
+</main>

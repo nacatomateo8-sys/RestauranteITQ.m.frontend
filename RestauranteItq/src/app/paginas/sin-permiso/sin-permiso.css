@@ -1,0 +1,12 @@
+.aviso {
+  max-width: 460px;
+  margin: 4rem auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+}
+.icono { font-size: 3rem; }
+h1 { color: var(--vino); margin: .5rem 0; }
+p { color: var(--gris); margin-bottom: 1.5rem; }

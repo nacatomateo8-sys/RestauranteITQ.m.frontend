@@ -1,0 +1,26 @@
+<main class="pantalla">
+  <header>
+    <h1>🧑‍💼 Mesero</h1>
+    <span class="nota">Se actualiza cada 10 segundos</span>
+  </header>
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  @for (p of pedidos(); track p.id) {
+    <article class="pedido">
+      <div>
+        <strong>Pedido #{{ p.id }}</strong> · Mesa {{ p.mesa }} · {{ p.total | currency }}
+        <span class="estado estado-{{ p.estado }}">{{ p.estado }}</span>
+      </div>
+
+      @if (auth.tieneRol('Mesero') && p.estado === 'Pendiente') {
+        <button type="button" class="btn" (click)="avanzar(p)">Confirmar</button>
+      }
+      @if (auth.tieneRol('Mesero') && p.estado === 'Listo') {
+        <button type="button" class="btn" (click)="avanzar(p)">Entregado</button>
+      }
+    </article>
+  } @empty {
+    <p>No hay pedidos activos.</p>
+  }
+</main>

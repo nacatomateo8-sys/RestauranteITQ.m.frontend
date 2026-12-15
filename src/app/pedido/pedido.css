@@ -1,0 +1,30 @@
+.pedido {
+  max-width: 600px;
+  margin: 3rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
+}
+.pedido h1 { color: var(--vino); margin-top: 0; }
+.pedido p { color: var(--gris); }
+
+.lineas { list-style: none; padding: 0; margin: 1rem 0; text-align: left; }
+.lineas li {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: .75rem;
+  align-items: center;
+  padding: .6rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.lineas .cantidad { display: inline-flex; align-items: center; gap: .5rem; }
+.lineas .cantidad button, .lineas .x {
+  width: 1.8rem; height: 1.8rem;
+  border: 1px solid #d1d5db; border-radius: 50%;
+  background: #fff; cursor: pointer;
+}
+.lineas .x { border: none; color: #b91c1c; }
+.total { font-size: 1.2rem; color: #111; text-align: right; }
+.acciones { display: flex; gap: .75rem; justify-content: flex-end; }
