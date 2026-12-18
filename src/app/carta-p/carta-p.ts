@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { catchError, of } from 'rxjs';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -17,7 +18,18 @@ export class CartaP {
   private ruta = inject(ActivatedRoute);
   carrito = inject(Carrito);
 
-  platos = toSignal(this.api.platos(), { initialValue: [] as Plato[] });
+  error = signal('');
+
+  // Si la API falla mostramos un mensaje en vez de romper la página
+  platos = toSignal(
+    this.api.platos().pipe(
+      catchError(e => {
+        this.error.set(this.api.mensajeDeError(e));
+        return of([] as Plato[]);
+      })
+    ),
+    { initialValue: [] as Plato[] }
+  );
 
   constructor() {
     // El QR abre /menu?mesa=5 → guardamos la mesa en el carrito

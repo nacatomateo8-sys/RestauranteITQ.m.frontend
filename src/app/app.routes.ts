@@ -29,7 +29,6 @@ export const routes: Routes = [
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
   { path: 'reporte', component: Reporte, ...soloAdmin },
-    { path: 'carta', component: CartaP },
   { path: 'menu', component: CartaP },   // el QR abre /menu?mesa=5
   { path: '**', redirectTo: '' },
 ];
