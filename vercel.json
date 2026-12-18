@@ -1,6 +1,6 @@
 {
-  "outputDirectory": "dist/RestauranteItq/browser",
   "rewrites": [
+    { "source": "/api/:path*", "destination": "http://restaurantitq.runasp.net/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
