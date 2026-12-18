@@ -6,6 +6,10 @@
   @if (carrito.mesa()) {
     <p class="mesa">Mesa {{ carrito.mesa() }}</p>
   }
+  @if (error()) {
+    <p class="vacio" role="alert">{{ error() }}</p>
+  }
+
   <div class="carta">
     @for (p of platos(); track p.id) {
       <article class="plato">
@@ -16,7 +20,7 @@
         <button type="button" class="btn" (click)="carrito.agregar(p)">Agregar al pedido</button>
       </article>
     } @empty {
-      <p class="vacio">No hay platos disponibles.</p>
+      @if (!error()) { <p class="vacio">No hay platos disponibles.</p> }
     }
   </div>
 </section>

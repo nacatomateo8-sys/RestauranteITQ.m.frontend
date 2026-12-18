@@ -1,4 +1,2 @@
-export const environment = {
-  production: true,
-  apiUrl: 'https://restaurantitq.runasp.net'
-};
+// environment.ts (desarrollo)
+export const environment = { apiUrl: 'http://localhost:5153' };

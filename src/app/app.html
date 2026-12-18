@@ -7,9 +7,9 @@
     <a routerLink="/pedido" routerLinkActive="activo">Pedido @if (carrito.cantidad() > 0) { ({{ carrito.cantidad() }}) }</a>
         @if (auth.tieneRol('Administrador')) {
       <a routerLink="/panel" routerLinkActive="activo">Panel</a>
-      <a routerLink="/admin/platos" routerLinkActive="activo">Nuevo plato</a>
+      <a routerLink="/admin/platos/nuevo" routerLinkActive="activo">Nuevo plato</a>
       <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
-      <a routerLink="/admin/platos" routerLinkActive="activo">Platos</a>
+      <a routerLink="/admin/platos" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Platos</a>
     }
     @if (auth.tieneRol('Mesero')) {
       <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
