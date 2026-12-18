@@ -1,0 +1,2 @@
+/api/*  http://restaurantitq.runasp.net/:splat  200
+/*      /index.html   200
