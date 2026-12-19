@@ -7,4 +7,5 @@ export interface Plato {
   categoriaId: number;
   disponible?: number;   // solo si tu API lo devuelve
   categoria?: string;    // solo de lectura (lo llena la API)
+  imagenUrl?: string | null;   // URL de la foto o imagen en base64 (data:image/jpeg;...)
 }
