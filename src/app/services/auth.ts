@@ -66,6 +66,7 @@ export class Auth {
       case 'Administrador': return '/panel';
       case 'Mesero': return '/mesero';
       case 'Cocina': return '/cocina';
+      case 'Cliente': return '/carta';
       default: return '/login';
     }
   }
