@@ -3,14 +3,18 @@
     <h1>🍴 Nuestra Carta</h1>
     <a routerLink="/" class="btn btn-sec">← Volver al inicio</a>
   </header>
-  @if (carrito.mesa()) {
-    <p class="mesa">Mesa {{ carrito.mesa() }}</p>
-  }
+ <app-selector-mesa />
+  
   <div class="carta">
     @for (p of platos(); track p.id) {
       <article class="plato">
-        <div class="foto">🍽️</div>
-        <h2>{{ p.nombre }}</h2>
+<div class="foto">
+  @if (p.imagenUrl) {
+    <img [src]="p.imagenUrl" [alt]="p.nombre" loading="lazy">
+  } @else {
+    🍽️
+  }
+</div>        <h2>{{ p.nombre }}</h2>
         @if (p.descripcion) { <p>{{ p.descripcion }}</p> }
         <strong>{{ p.precio | currency }}</strong>
         <button type="button" class="btn" (click)="carrito.agregar(p)">Agregar al pedido</button>
