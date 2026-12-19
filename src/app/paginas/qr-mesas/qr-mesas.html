@@ -1,37 +1,28 @@
 <main class="qr-mesas">
-  <header class="controles">
-    <div>
-      <h1>Códigos QR para mesas</h1>
-      <p>Genera e imprime un código para cada mesa.</p>
+  <header class="cabecera">
+    <h1>Códigos QR de las mesas</h1>
+    <p>Imprime uno por mesa. El cliente lo escanea con la cámara del celular y el pedido queda registrado en su mesa.</p>
+
+    <div class="controles">
+      <label>
+        Número de mesas
+        <input type="number" min="1" max="50" [value]="cantidad()" (change)="cambiarCantidad($any($event.target).value)" />
+      </label>
+      <button type="button" class="btn" (click)="generar()" [disabled]="generando()">
+        {{ generando() ? 'Generando…' : 'Generar QR' }}
+      </button>
+      <button type="button" class="btn btn-sec" (click)="imprimir()" [disabled]="qrs().length === 0">Imprimir</button>
     </div>
-    <label for="cantidad">Cantidad de mesas</label>
-    <input
-      id="cantidad"
-      type="number"
-      min="1"
-      max="50"
-      [value]="cantidad()"
-      (input)="cambiarCantidad($any($event.target).value)"
-    >
-    <button type="button" class="btn" [disabled]="generando()" (click)="generar()">
-      {{ generando() ? 'Generando…' : 'Generar códigos' }}
-    </button>
-    <button type="button" class="btn btn-sec" [disabled]="generando() || !qrs().length" (click)="imprimir()">
-      Imprimir
-    </button>
   </header>
 
-  @if (generando()) {
-    <p class="estado" role="status">Generando códigos QR…</p>
-  } @else {
-    <section class="lista" aria-label="Códigos QR por mesa">
-      @for (qr of qrs(); track qr.numero) {
-        <article class="qr">
-          <h2>Mesa {{ qr.numero }}</h2>
-          <img [src]="qr.imagen" [alt]="'Código QR para la mesa ' + qr.numero">
-          <p>{{ qr.url }}</p>
-        </article>
-      }
-    </section>
-  }
+  <section class="rejilla">
+    @for (q of qrs(); track q.numero) {
+      <article class="tarjeta">
+        <h2>Mesa {{ q.numero }}</h2>
+        <img [src]="q.imagen" [alt]="'Código QR de la mesa ' + q.numero" width="200" height="200" />
+        <p class="invitacion">Escanea para pedir desde tu mesa</p>
+        <p class="enlace">{{ q.url }}</p>
+      </article>
+    }
+  </section>
 </main>
