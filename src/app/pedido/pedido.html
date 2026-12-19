@@ -29,10 +29,7 @@
 
     <p class="total">Total: <strong>{{ carrito.total() | currency }}</strong></p>
 
-    <p class="mesa-info">
-      @if (carrito.mesa()) { Se enviará a la <b>mesa {{ carrito.mesa() }}</b> }
-      @else { Sin mesa: escanea el QR de tu mesa }
-    </p>
+   <app-selector-mesa />
 
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
