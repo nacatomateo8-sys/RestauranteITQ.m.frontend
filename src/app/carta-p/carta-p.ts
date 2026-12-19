@@ -5,6 +5,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { MenuApi } from '../services/menu-api';
 import { Plato } from '../models/platos';
 import { Carrito } from '../services/carrito';
+import { SelectorMesa } from '../selector-mesa/selector-mesa';   // junto a los otros import
+// ...
+imports: [CurrencyPipe, RouterLink, SelectorMesa],
 
 @Component({
   selector: 'app-carta-p',
