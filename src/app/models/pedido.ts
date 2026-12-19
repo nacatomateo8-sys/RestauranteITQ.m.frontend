@@ -4,6 +4,19 @@ export interface PedidoActivo {
   mesa: number;
   estado: string;
   total: number;
+  detalles?: DetallePedido[];
+}
+
+export interface DetallePedido {
+  plato: string;
+  cantidad: number;
+  precioUnitario: number;
+}
+
+export interface PedidoSeguimiento {
+  id: number;
+  mesa: number;
+  estado: string;
 }
 
 export interface ItemPedido {

@@ -1,12 +1,41 @@
 <section class="pedido">
   <h1>🛒 Tu pedido</h1>
 
-  @if (confirmado(); as p) {
+  @if (pedidoSeguimiento(); as seguimiento) {
     <div class="ok">
-      <h2>Pedido #{{ p.id }} enviado</h2>
-      <p>Mesa {{ p.mesa }} · Estado: <b>{{ p.estado }}</b></p>
-      <p class="total">Total: <strong>{{ p.total | currency }}</strong></p>
-      <a routerLink="/carta" class="btn" (click)="confirmado.set(null)">Pedir algo más</a>
+      <h2>Pedido #{{ seguimiento.id }}</h2>
+      <p>Mesa {{ seguimiento.mesa }} · Estado: <b>{{ seguimiento.estado }}</b></p>
+      @if (confirmado(); as pedido) {
+        <p class="total">Total: <strong>{{ pedido.total | currency }}</strong></p>
+        @if (pedido.detalles?.length) {
+          <ul class="detalles">
+            @for (detalle of pedido.detalles; track detalle.plato) {
+              <li>{{ detalle.cantidad }} × {{ detalle.plato }}</li>
+            }
+          </ul>
+        }
+      }
+
+      @if (seguimiento.estado === 'Cancelado') {
+        <p class="cancelado">El pedido fue cancelado.</p>
+      } @else {
+        <ol class="progreso" aria-label="Progreso del pedido">
+          @for (paso of pasos; track paso.estado; let indice = $index) {
+            <li [class.completo]="pasoActual() >= indice"
+                [attr.aria-current]="pasoActual() === indice ? 'step' : null">
+              {{ paso.etiqueta }}
+            </li>
+          }
+        </ol>
+      }
+
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+      @if (seguimiento.estado === 'Entregado' || seguimiento.estado === 'Cancelado') {
+        <a routerLink="/carta" class="btn" (click)="dejarSeguimiento()">Hacer otro pedido</a>
+      } @else {
+        <p class="nota">El estado se actualiza automáticamente.</p>
+      }
     </div>
   } @else if (carrito.items().length === 0) {
     <p>Aún no has agregado platos.</p>
@@ -29,13 +58,13 @@
 
     <p class="total">Total: <strong>{{ carrito.total() | currency }}</strong></p>
 
-   <app-selector-mesa />
+    <app-selector-mesa />
 
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
     <div class="acciones">
       <button type="button" class="btn" (click)="enviar()" [disabled]="enviando() || !carrito.mesa()">
-        {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
+        {{ enviando() ? 'Enviando…' : 'Enviar pedido' }}
       </button>
       <button type="button" class="btn btn-sec" (click)="carrito.vaciar()">Vaciar</button>
       <a routerLink="/carta" class="btn btn-sec">Seguir pidiendo</a>

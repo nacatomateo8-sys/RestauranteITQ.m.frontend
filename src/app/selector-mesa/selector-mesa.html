@@ -1,0 +1,28 @@
+<section class="selector-mesa" aria-labelledby="mesa-titulo">
+  <h2 id="mesa-titulo">Tu mesa</h2>
+  <label for="mesa">Selecciona una mesa disponible</label>
+  <select id="mesa" [value]="carrito.mesa() ?? ''" (change)="seleccionar($event)" [disabled]="cargando()">
+    <option value="">Selecciona una mesa</option>
+    @for (mesa of mesas(); track mesa.id) {
+      <option [value]="mesa.numero" [disabled]="!mesa.disponible">
+        Mesa {{ mesa.numero }} · {{ mesa.disponible ? 'Disponible' : 'No disponible' }}
+      </option>
+    }
+  </select>
+
+  @if (cargando()) {
+    <p role="status">Consultando mesas…</p>
+  } @else if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  } @else if (mesaSeleccionada(); as mesa) {
+    <p class="estado" [class.libre]="mesa.disponible" [class.ocupada]="!mesa.disponible" role="status">
+      Mesa {{ mesa.numero }}: {{ mesa.disponible ? 'disponible' : 'no disponible' }}
+    </p>
+    <figure class="qr">
+      <img [src]="api.qr(mesa.id)" [alt]="'Código QR para la mesa ' + mesa.numero">
+      <figcaption>Escanea para abrir el menú de la mesa {{ mesa.numero }}</figcaption>
+    </figure>
+  } @else if (mesas().length === 0) {
+    <p>No hay mesas disponibles para consultar.</p>
+  }
+</section>

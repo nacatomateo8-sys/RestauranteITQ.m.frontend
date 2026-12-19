@@ -9,6 +9,10 @@
 }
 .pedido h1 { color: var(--vino); margin-top: 0; }
 .pedido p { color: var(--gris); }
+.pedido .ok { display: grid; gap: .75rem; }
+.pedido .ok h2, .pedido .ok p { margin: 0; }
+.pedido .nota { font-size: .9rem; }
+.pedido .cancelado, .pedido .error { color: #b91c1c; }
 
 .lineas { list-style: none; padding: 0; margin: 1rem 0; text-align: left; }
 .lineas li {
@@ -28,3 +32,26 @@
 .lineas .x { border: none; color: #b91c1c; }
 .total { font-size: 1.2rem; color: #111; text-align: right; }
 .acciones { display: flex; gap: .75rem; justify-content: flex-end; }
+.detalles { margin: 0; padding-left: 1.5rem; text-align: left; }
+.progreso {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: .5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.progreso li {
+  padding: .55rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  border-radius: 8px;
+  font-size: .85rem;
+}
+.progreso li.completo { color: #166534; background: #dcfce7; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .lineas li { grid-template-columns: 1fr auto; }
+  .acciones { flex-wrap: wrap; }
+  .acciones > * { flex: 1 1 auto; }
+}
