@@ -17,6 +17,10 @@
         @for (p of platos(); track p.id) {
           <tr>
             <td>{{ p.id }}</td>
+            <td>
+  @if (p.imagenUrl) { <img class="mini" [src]="p.imagenUrl" [alt]="p.nombre"> }
+  @else { <span class="mini vacia">🍽️</span> }
+</td>
             <td><strong>{{ p.nombre }}</strong></td>
             <td>{{ p.descripcion }}</td>
             <td>{{ p.precio | currency }}</td>
