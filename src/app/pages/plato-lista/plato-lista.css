@@ -6,3 +6,5 @@ table { width: 100%; border-collapse: collapse; background: #fff; border-radius:
 th, td { padding: .75rem 1rem; text-align: left; border-bottom: 1px solid #eee; vertical-align: top; }
 th { background: #f3f4f6; color: var(--vino); }
 .acciones { display: flex; gap: .5rem; white-space: nowrap; }
+.mini { display: block; width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.mini.vacia { display: flex; align-items: center; justify-content: center; background: #fff7ed; font-size: 1.6rem; }
