@@ -1,0 +1,23 @@
+.qr-mesas { max-width: 1000px; margin: 2rem auto; padding: 0 1.5rem; }
+h1 { color: var(--vino); margin-bottom: .25rem; }
+.cabecera p { color: var(--gris); max-width: 60ch; }
+.controles { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin: 1.25rem 0 2rem; }
+.controles label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; color: var(--vino); }
+.controles input { width: 8rem; padding: .6rem .8rem; border: 1px solid #d1d5db; border-radius: 10px; font: inherit; }
+.controles input:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem; }
+.tarjeta { display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1.25rem;
+  background: #fff; border-radius: 16px; box-shadow: var(--sombra); text-align: center; break-inside: avoid; }
+.tarjeta h2 { margin: 0; color: var(--vino); font-size: 1.5rem; }
+.tarjeta img { width: 200px; height: 200px; }
+.invitacion { margin: 0; font-weight: 600; color: var(--texto); }
+.enlace { margin: 0; font-size: .7rem; color: var(--gris); word-break: break-all; }
+
+@media print {
+  :host { display: block; }
+  .cabecera { display: none; }
+  .qr-mesas { margin: 0; padding: 0; max-width: none; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .tarjeta { box-shadow: none; border: 1px solid #999; }
+}
