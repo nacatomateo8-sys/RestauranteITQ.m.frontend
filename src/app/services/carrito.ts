@@ -28,7 +28,10 @@ export class Carrito {
     this.mesa.set(numero);
     if (this.enNavegador) localStorage.setItem('mesa', String(numero));
   }
-
+limpiarMesa() {
+  this.mesa.set(null);
+  if (this.enNavegador) localStorage.removeItem('mesa');
+}
   agregar(plato: Plato) {
     this.items.update(lista => {
       const yaEsta = lista.find(i => i.plato.id === plato.id);
