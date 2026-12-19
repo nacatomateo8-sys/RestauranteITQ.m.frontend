@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, merge, of, switchMap, timer } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { NuevoPedido, PedidoActivo } from '../models/pedido';
+import { NuevoPedido, PedidoActivo, PedidoSeguimiento } from '../models/pedido';
 
 @Injectable({ providedIn: 'root' })
 export class PedidosApi {
@@ -16,6 +16,10 @@ export class PedidosApi {
 
   activos(): Observable<PedidoActivo[]> {
     return this.http.get<PedidoActivo[]>(`${this.url}/activos`);
+  }
+
+  seguimiento(id: number): Observable<PedidoSeguimiento> {
+    return this.http.get<PedidoSeguimiento>(`${this.url}/${id}/seguimiento`);
   }
 
   avanzar(id: number): Observable<PedidoActivo> {

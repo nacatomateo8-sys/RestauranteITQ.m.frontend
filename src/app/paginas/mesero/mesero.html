@@ -11,6 +11,13 @@
       <div>
         <strong>Pedido #{{ p.id }}</strong> · Mesa {{ p.mesa }} · {{ p.total | currency }}
         <span class="estado estado-{{ p.estado }}">{{ p.estado }}</span>
+        @if (p.detalles?.length) {
+          <ul class="detalles">
+            @for (detalle of p.detalles; track detalle.plato) {
+              <li>{{ detalle.cantidad }} × {{ detalle.plato }}</li>
+            }
+          </ul>
+        }
       </div>
 
       @if (auth.tieneRol('Mesero') && p.estado === 'Pendiente') {

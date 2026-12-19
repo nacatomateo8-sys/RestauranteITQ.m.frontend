@@ -15,7 +15,15 @@ export class Auth {
   }
 
   // Quién inició sesión (null = nadie). Se lee al abrir la app.
-  usuario = signal<Usuario | null>(JSON.parse(this.leer('usuario') ?? 'null'));
+  usuario = signal<Usuario | null>(this.leerUsuario());
+
+  private leerUsuario(): Usuario | null {
+    try {
+      return JSON.parse(this.leer('usuario') ?? 'null') as Usuario | null;
+    } catch {
+      return null;
+    }
+  }
 
   login(correo: string, password: string) {
     return this.http
@@ -23,16 +31,18 @@ export class Auth {
       .pipe(tap(r => this.guardar(r)));
   }
 
-  private guardar(r: LoginRespuesta) {
-    // Cliente nuevo: la API lo crea siempre con rol "Cliente" y devuelve el mismo token que el login
   registrar(nombre: string, correo: string, password: string) {
-  return this.http
-    .post<LoginRespuesta>(this.url + '/registro-cliente', { nombre, correo, password })
-    .pipe(tap(r => this.guardar(r)));
-}
-    localStorage.setItem('token', r.token);
-    localStorage.setItem('expira', r.expira);
-    localStorage.setItem('usuario', JSON.stringify(r.usuario));
+    return this.http
+      .post<LoginRespuesta>(this.url + '/registro-cliente', { nombre, correo, password })
+      .pipe(tap(r => this.guardar(r)));
+  }
+
+  private guardar(r: LoginRespuesta) {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('token', r.token);
+      localStorage.setItem('expira', r.expira);
+      localStorage.setItem('usuario', JSON.stringify(r.usuario));
+    }
     this.usuario.set(r.usuario);
   }
 

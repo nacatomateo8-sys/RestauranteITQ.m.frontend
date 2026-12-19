@@ -10,3 +10,4 @@ h1 { color: var(--vino); margin: 0; }
 .estado-Confirmado { background: #bfdbfe; }
 .estado-EnPreparacion { background: #fed7aa; }
 .estado-Listo { background: #bbf7d0; }
+.detalles { margin: .5rem 0 0; padding-left: 1.25rem; color: var(--gris); font-size: .9rem; }
