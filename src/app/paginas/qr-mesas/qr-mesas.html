@@ -1,0 +1,37 @@
+<main class="qr-mesas">
+  <header class="controles">
+    <div>
+      <h1>Códigos QR para mesas</h1>
+      <p>Genera e imprime un código para cada mesa.</p>
+    </div>
+    <label for="cantidad">Cantidad de mesas</label>
+    <input
+      id="cantidad"
+      type="number"
+      min="1"
+      max="50"
+      [value]="cantidad()"
+      (input)="cambiarCantidad($any($event.target).value)"
+    >
+    <button type="button" class="btn" [disabled]="generando()" (click)="generar()">
+      {{ generando() ? 'Generando…' : 'Generar códigos' }}
+    </button>
+    <button type="button" class="btn btn-sec" [disabled]="generando() || !qrs().length" (click)="imprimir()">
+      Imprimir
+    </button>
+  </header>
+
+  @if (generando()) {
+    <p class="estado" role="status">Generando códigos QR…</p>
+  } @else {
+    <section class="lista" aria-label="Códigos QR por mesa">
+      @for (qr of qrs(); track qr.numero) {
+        <article class="qr">
+          <h2>Mesa {{ qr.numero }}</h2>
+          <img [src]="qr.imagen" [alt]="'Código QR para la mesa ' + qr.numero">
+          <p>{{ qr.url }}</p>
+        </article>
+      }
+    </section>
+  }
+</main>

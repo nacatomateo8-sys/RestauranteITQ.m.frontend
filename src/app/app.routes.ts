@@ -13,6 +13,7 @@ import { Panel } from './paginas/panel/panel';
 import { Mesero } from './paginas/mesero/mesero';
 import { Cocina } from './paginas/cocina/cocina';
 import { SinPermiso } from './paginas/sin-permiso/sin-permiso';
+import { QrMesas } from './paginas/qr-mesas/qr-mesas';
 
 // Rutas solo para el administrador
 const soloAdmin = { canActivate: [authGuard, rolGuard], data: { roles: ['Administrador'] } };
@@ -30,6 +31,7 @@ export const routes: Routes = [
   { path: 'admin/platos', component: PlatoLista, ...soloAdmin },
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
+  { path: 'admin/qr-mesas', component: QrMesas, ...soloAdmin },
   { path: 'reporte', component: Reporte, ...soloAdmin },
     { path: 'carta', component: CartaP },
   { path: 'menu', component: CartaP },   // el QR abre /menu?mesa=5
