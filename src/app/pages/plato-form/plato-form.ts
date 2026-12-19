@@ -88,7 +88,8 @@ private reducir(archivo: File, maxLado: number, calidad: number): Promise<string
     this.guardando.set(true);
     this.error.set('');
 
-    const datos = this.form.getRawValue();
+const raw = this.form.getRawValue();
+const datos = { ...raw, imagenUrl: raw.imagenUrl.trim() || null };
     const peticion = this.id
       ? this.api.actualizar(this.id, datos)
       : this.api.crear(datos);
