@@ -33,7 +33,7 @@ export class PlatoForm {
   constructor() {
     if (this.id) {
       this.api.obtener(this.id).subscribe({
-        next: p => this.form.patchValue(p),
+      next: p => this.form.patchValue({ ...p, imagenUrl: p.imagenUrl ?? '' }),
         error: (e: HttpErrorResponse) => this.error.set(this.api.mensajeDeError(e)),
       });
     }
