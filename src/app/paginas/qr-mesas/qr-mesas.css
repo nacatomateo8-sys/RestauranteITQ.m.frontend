@@ -1,0 +1,23 @@
+.pagina-qr { max-width: 1100px; margin: 2rem auto; padding: 1.5rem; }
+.pagina-qr header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.pagina-qr h1 { margin: 0; color: var(--vino); }
+.pagina-qr header p { color: var(--gris); }
+.rejilla-qr { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.tarjeta-qr {
+  padding: 1rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #fed7aa;
+  border-radius: 16px;
+  box-shadow: var(--sombra);
+}
+.tarjeta-qr h2 { margin: .2rem; color: var(--vino); }
+.tarjeta-qr p { color: var(--gris); }
+.tarjeta-qr img { width: 180px; height: 180px; image-rendering: pixelated; }
+.error { color: #b91c1c; }
+@media print {
+  .pagina-qr { margin: 0; padding: 0; }
+  .pagina-qr header button { display: none; }
+  .rejilla-qr { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .tarjeta-qr { break-inside: avoid; box-shadow: none; }
+}

@@ -1,0 +1,25 @@
+<main class="pagina-qr">
+  <header>
+    <div>
+      <h1>QR de las mesas</h1>
+      <p>Escanear abre el menú asociado a cada número de mesa.</p>
+    </div>
+    <button class="btn" type="button" (click)="imprimir()">Imprimir</button>
+  </header>
+
+  @if (cargando()) { <p>Cargando mesas…</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <section class="rejilla-qr">
+    @for (mesa of mesas(); track mesa.id) {
+      <article class="tarjeta-qr">
+        <h2>Mesa {{ mesa.numero }}</h2>
+        <p>Estado: <strong>{{ mesa.estado }}</strong></p>
+        <img [src]="qrUrl(mesa)" [alt]="'Código QR de la mesa ' + mesa.numero">
+        <p>Escanea para abrir el menú</p>
+      </article>
+    } @empty {
+      @if (!cargando() && !error()) { <p>No hay mesas registradas.</p> }
+    }
+  </section>
+</main>

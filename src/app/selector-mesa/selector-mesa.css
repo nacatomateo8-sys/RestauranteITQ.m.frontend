@@ -1,0 +1,27 @@
+.selector-mesa {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  text-align: left;
+  background: #fffaf5;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+}
+.selector-mesa h2 { margin: 0 0 .75rem; color: var(--vino); font-size: 1.25rem; }
+.selector-mesa label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.selector-mesa select {
+  width: 100%;
+  padding: .65rem .8rem;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+.estado { margin: .75rem 0; color: #9a3412; }
+.estado.libre { color: #166534; }
+.qr { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 0; }
+.qr img { width: 128px; height: 128px; image-rendering: pixelated; }
+.qr figcaption { color: var(--gris); font-size: .9rem; }
+.error { color: #b91c1c; }
+@media (max-width: 480px) {
+  .qr { align-items: flex-start; flex-direction: column; }
+}

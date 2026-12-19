@@ -9,6 +9,7 @@
 }
 .pedido h1 { color: var(--vino); margin-top: 0; }
 .pedido p { color: var(--gris); }
+.pedido .ok h2 { color: var(--vino); }
 
 .lineas { list-style: none; padding: 0; margin: 1rem 0; text-align: left; }
 .lineas li {
@@ -28,3 +29,31 @@
 .lineas .x { border: none; color: #b91c1c; }
 .total { font-size: 1.2rem; color: #111; text-align: right; }
 .acciones { display: flex; gap: .75rem; justify-content: flex-end; }
+
+.seguimiento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: .5rem;
+  padding: 0;
+  margin: 1.5rem 0;
+  list-style: none;
+  text-align: left;
+}
+.seguimiento li {
+  padding: .65rem;
+  color: #6b7280;
+  background: #f3f4f6;
+  border-radius: 10px;
+}
+.seguimiento li.completado {
+  color: #166534;
+  background: #dcfce7;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .pedido { margin: 1rem; padding: 1.25rem; }
+  .acciones { flex-direction: column; }
+  .lineas li { grid-template-columns: 1fr auto; }
+  .lineas .subtotal, .lineas .x { justify-self: end; }
+}

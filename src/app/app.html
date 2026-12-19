@@ -7,8 +7,7 @@
     <a routerLink="/pedido" routerLinkActive="activo">Pedido @if (carrito.cantidad() > 0) { ({{ carrito.cantidad() }}) }</a>
         @if (auth.tieneRol('Administrador')) {
       <a routerLink="/panel" routerLinkActive="activo">Panel</a>
-      <a routerLink="/admin/platos" routerLinkActive="activo">Nuevo plato</a>
-    <a routerLink="/admin/qr" routerLinkActive="activo">QR mesas</a>
+          <a routerLink="/admin/qr" routerLinkActive="activo">QR mesas</a>
       <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
       <a routerLink="/admin/platos" routerLinkActive="activo">Platos</a>
     }
@@ -24,9 +23,9 @@
     @if (auth.usuario(); as u) {
       <span class="saludo">👤 {{ u.nombre }}</span>
       <button type="button" class="btn btn-sec" (click)="salir()">Salir</button>
-    <a routerLink="/registro" class="btn btn-sec">Crear cuenta</a>
     } @else {
       <a routerLink="/login" class="btn">Entrar</a>
+      <a routerLink="/registro" class="btn btn-sec">Registrarse</a>
     }
   </div>
 </nav>

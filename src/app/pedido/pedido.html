@@ -3,10 +3,22 @@
 
   @if (confirmado(); as p) {
     <div class="ok">
-      <h2>Pedido #{{ p.id }} enviado</h2>
+      <h2>
+        @if (p.estado === 'Entregado') { Pedido completado }
+        @else if (p.estado === 'Cancelado') { Pedido cancelado }
+        @else { Pedido #{{ p.id }} enviado }
+      </h2>
       <p>Mesa {{ p.mesa }} · Estado: <b>{{ p.estado }}</b></p>
       <p class="total">Total: <strong>{{ p.total | currency }}</strong></p>
-      <a routerLink="/carta" class="btn" (click)="confirmado.set(null)">Pedir algo más</a>
+      @if (seguimientoError()) { <p class="error" role="status">{{ seguimientoError() }}</p> }
+      <ol class="seguimiento" aria-label="Seguimiento del pedido">
+        @for (paso of pasos; track paso.estado) {
+          <li [class.completado]="pasoCompletado(p, paso.estado)">
+            <span>{{ paso.texto }}</span>
+          </li>
+        }
+      </ol>
+      <a routerLink="/carta" class="btn" (click)="nuevoPedido()">Pedir algo más</a>
     </div>
   } @else if (carrito.items().length === 0) {
     <p>Aún no has agregado platos.</p>
@@ -35,7 +47,7 @@
 
     <div class="acciones">
       <button type="button" class="btn" (click)="enviar()" [disabled]="enviando() || !carrito.mesa()">
-        {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
+       {{ enviando() ? 'Enviando…' : 'Confirmar pedido' }}
       </button>
       <button type="button" class="btn btn-sec" (click)="carrito.vaciar()">Vaciar</button>
       <a routerLink="/carta" class="btn btn-sec">Seguir pidiendo</a>

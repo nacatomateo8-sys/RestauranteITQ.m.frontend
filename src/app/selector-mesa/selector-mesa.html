@@ -1,0 +1,24 @@
+<section class="selector-mesa" aria-labelledby="titulo-mesa">
+  <h2 id="titulo-mesa">Tu mesa</h2>
+  @if (cargando()) {
+    <p>Consultando mesas…</p>
+  } @else {
+    <label for="mesa">Número y disponibilidad</label>
+    <select id="mesa" [value]="carrito.mesa() ?? ''" (change)="seleccionar($event)">
+      <option value="">Selecciona una mesa</option>
+      @for (mesa of mesas(); track mesa.id) {
+        <option [value]="mesa.numero">Mesa {{ mesa.numero }} — {{ mesa.estado }}</option>
+      }
+    </select>
+    @if (mesaSeleccionada(); as mesa) {
+      <p class="estado" [class.libre]="mesa.estado === 'Libre'">
+        Mesa {{ mesa.numero }}: <strong>{{ mesa.estado }}</strong>
+      </p>
+      <figure class="qr">
+        <img [src]="qrUrl(mesa)" [alt]="'Código QR de la mesa ' + mesa.numero">
+        <figcaption>Escanea este código para abrir el menú de la mesa {{ mesa.numero }}.</figcaption>
+      </figure>
+    }
+  }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+</section>

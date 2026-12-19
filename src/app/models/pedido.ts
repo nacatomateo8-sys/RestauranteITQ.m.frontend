@@ -6,6 +6,11 @@ export interface PedidoActivo {
   total: number;
 }
 
+export interface EstadoPedido {
+  id: number;
+  estado: string;
+}
+
 export interface ItemPedido {
   platoId: number;
   cantidad: number;
