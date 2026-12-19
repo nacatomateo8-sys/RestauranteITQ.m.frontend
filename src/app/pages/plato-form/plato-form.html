@@ -24,6 +24,20 @@
   @if (form.controls.categoriaId.touched && form.controls.categoriaId.invalid) {
     <small class="error">La categoría debe ser un id válido (1 o más).</small>
   }
+  <label for="imagen">Imagen del plato</label>
+<div class="imagen">
+  @if (form.controls.imagenUrl.value) {
+    <img [src]="form.controls.imagenUrl.value" alt="Vista previa del plato">
+  } @else {
+    <span class="sin-imagen">🍽️ Sin imagen</span>
+  }
+</div>
+<input id="imagen" type="file" accept="image/*" (change)="elegirImagen($event)">
+<small class="ayuda">Sube una foto (se reduce sola) o pega abajo un enlace a la imagen.</small>
+<input id="imagenUrl" formControlName="imagenUrl" placeholder="https://… (opcional)">
+@if (form.controls.imagenUrl.value) {
+  <button type="button" class="btn btn-sec" (click)="quitarImagen()">Quitar imagen</button>
+}
 
   @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
