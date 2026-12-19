@@ -49,3 +49,5 @@ input:focus {
 
 .botones { display: flex; gap: .75rem; margin-top: 1.25rem; }
 .botones .btn { flex: 1; }
+.alterno { margin: 1rem 0 0; text-align: center; color: var(--gris); font-size: .95rem; }
+.alterno a { color: var(--naranja-oscuro); font-weight: 600; }
