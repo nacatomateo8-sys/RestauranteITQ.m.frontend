@@ -23,6 +23,12 @@ export class Auth {
       .pipe(tap(r => this.guardar(r)));
   }
 
+  registrar(nombre: string, correo: string, password: string) {
+    return this.http
+      .post<LoginRespuesta>(this.url + '/register', { nombre, correo, password })
+      .pipe(tap(r => this.guardar(r)));
+  }
+
   private guardar(r: LoginRespuesta) {
     localStorage.setItem('token', r.token);
     localStorage.setItem('expira', r.expira);
@@ -60,6 +66,7 @@ export class Auth {
       case 'Administrador': return '/panel';
       case 'Mesero': return '/mesero';
       case 'Cocina': return '/cocina';
+      case 'Cliente': return '/menu';
       default: return '/login';
     }
   }
