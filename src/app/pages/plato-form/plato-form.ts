@@ -27,6 +27,7 @@ export class PlatoForm {
     descripcion: ['', [Validators.maxLength(250)]],
     precio:      [0,  [Validators.required, Validators.min(0.01)]],
     categoriaId: [1,  [Validators.required, Validators.min(1)]],
+    imagenUrl:   [''],
   });
 
   constructor() {
