@@ -19,6 +19,7 @@ const soloAdmin = { canActivate: [authGuard, rolGuard], data: { roles: ['Adminis
 export const routes: Routes = [
   { path: '', component: Inicio },
   { path: 'carta', component: CartaP },
+  { path: 'menu', component: CartaP }, // el QR abre /menu?mesa=5
   { path: 'pedido', component: Pedido },
   { path: 'login', component: Login },
   { path: 'panel', component: Panel, canActivate: [authGuard, rolGuard], data: { roles: ['Administrador'] } },
@@ -29,7 +30,5 @@ export const routes: Routes = [
   { path: 'admin/platos/nuevo', component: PlatoForm, ...soloAdmin },
   { path: 'admin/platos/:id', component: PlatoForm, ...soloAdmin },
   { path: 'reporte', component: Reporte, ...soloAdmin },
-    { path: 'carta', component: CartaP },
-  { path: 'menu', component: CartaP },   // el QR abre /menu?mesa=5
   { path: '**', redirectTo: '' },
 ];
