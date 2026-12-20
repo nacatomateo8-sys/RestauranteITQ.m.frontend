@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Carrito } from '../services/carrito';
 import { PedidosApi } from '../services/pedidos-api';
 import { Cuenta } from '../services/cuenta';
@@ -19,6 +19,19 @@ export class Pedido {
   private api = inject(PedidosApi);
   private cuenta = inject(Cuenta);
   auth = inject(Auth);
+  private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
+
+  constructor() {
+    // Al volver del registro/login el pedido guardado en el carrito se envía solo
+    if (this.ruta.snapshot.queryParamMap.get('auto') === '1' && this.puedeEnviar()) {
+      this.enviar();
+    }
+  }
+
+  private puedeEnviar() {
+    return !this.sinSesion() && !this.esPersonal() && !!this.carrito.mesa() && this.carrito.items().length > 0;
+  }
 
   // El carrito vive en localStorage: se conserva mientras el cliente se registra
   sinSesion = computed(() => !this.auth.usuario());
@@ -51,6 +64,7 @@ export class Pedido {
         this.confirmado.set(p);
         this.carrito.vaciar();
         this.enviando.set(false);
+        this.router.navigate(['/cuenta'], { queryParams: { mesa: p.mesa } });
       },
       error: e => {
         // El carrito NO se vacía: el cliente puede corregir y reintentar
