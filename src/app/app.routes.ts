@@ -12,6 +12,8 @@ import { Panel } from './paginas/panel/panel';
 import { Registro } from './paginas/registro/registro';
 import { QrMesas } from './paginas/qr-mesas/qr-mesas';
 import { Mesero } from './paginas/mesero/mesero';
+import { Cuenta } from './paginas/cuenta/cuenta';
+import { MiMesa } from './paginas/mi-mesa/mi-mesa';
 import { Cocina } from './paginas/cocina/cocina';
 import { SinPermiso } from './paginas/sin-permiso/sin-permiso';
 
@@ -25,6 +27,8 @@ export const routes: Routes = [
   { path: 'pedido', component: Pedido },
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
+  { path: 'cuenta', component: Cuenta },
+  { path: 'mi-mesa', component: MiMesa, canActivate: [authGuard] },
   { path: 'admin/qr', component: QrMesas, ...soloAdmin },
   { path: 'panel', component: Panel, canActivate: [authGuard, rolGuard], data: { roles: ['Administrador'] } },
   { path: 'mesero', component: Mesero, canActivate: [authGuard, rolGuard], data: { roles: ['Mesero'] } },

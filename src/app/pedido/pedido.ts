@@ -3,6 +3,7 @@ import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Carrito } from '../services/carrito';
 import { PedidosApi } from '../services/pedidos-api';
+import { Cuenta } from '../services/cuenta';
 import { NuevoPedido, PedidoActivo } from '../models/pedido';
 import { SelectorMesa } from '../selector-mesa/selector-mesa';
 
@@ -15,6 +16,7 @@ import { SelectorMesa } from '../selector-mesa/selector-mesa';
 export class Pedido {
   carrito = inject(Carrito);
   private api = inject(PedidosApi);
+  private cuenta = inject(Cuenta);
 
   enviando = signal(false);
   error = signal('');
@@ -37,6 +39,7 @@ export class Pedido {
     this.error.set('');
     this.api.enviar(nuevo).subscribe({
       next: p => {
+        this.cuenta.registrar(p, this.carrito.items());
         this.confirmado.set(p);
         this.carrito.vaciar();
         this.enviando.set(false);

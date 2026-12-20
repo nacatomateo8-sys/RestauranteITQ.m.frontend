@@ -1,0 +1,32 @@
+<main class="mi-mesa">
+  <section class="tarjeta">
+    <h1>Mi mesa</h1>
+
+    @if (carrito.mesa(); as mesa) {
+      <p class="sub">Escanea este código para ver la carta y hacer tu pedido. Si lo escaneas de nuevo después de pedir, verás tu cuenta.</p>
+
+      <div class="qr">
+        @if (imagen()) {
+          <img [src]="imagen()" [alt]="'Código QR de la mesa ' + mesa" width="240" height="240">
+        } @else {
+          <p>Generando código…</p>
+        }
+        <strong>Mesa {{ mesa }}</strong>
+        <small>{{ url() }}</small>
+      </div>
+
+      @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+      <div class="acciones">
+        <a [routerLink]="'/menu'" [queryParams]="{ mesa: mesa }" class="btn">Abrir la carta</a>
+        @if (cuenta.hayPendientes(mesa)) {
+          <a [routerLink]="'/cuenta'" [queryParams]="{ mesa: mesa }" class="btn btn-sec">Ver mi cuenta</a>
+        }
+      </div>
+    } @else {
+      <p class="sub">Indica en qué mesa estás y te mostramos su código QR.</p>
+    }
+
+    <app-selector-mesa />
+  </section>
+</main>
