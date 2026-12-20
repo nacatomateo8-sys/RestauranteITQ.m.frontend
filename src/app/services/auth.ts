@@ -23,13 +23,14 @@ export class Auth {
       .pipe(tap(r => this.guardar(r)));
   }
 
-  private guardar(r: LoginRespuesta) {
-    // Cliente nuevo: la API lo crea siempre con rol "Cliente" y devuelve el mismo token que el login
+  // Cliente nuevo: la API lo crea siempre con rol "Cliente" y devuelve el mismo token que el login
   registrar(nombre: string, correo: string, password: string) {
-  return this.http
-    .post<LoginRespuesta>(this.url + '/registro-cliente', { nombre, correo, password })
-    .pipe(tap(r => this.guardar(r)));
-}
+    return this.http
+      .post<LoginRespuesta>(this.url + '/registro-cliente', { nombre, correo, password })
+      .pipe(tap(r => this.guardar(r)));
+  }
+
+  private guardar(r: LoginRespuesta) {
     localStorage.setItem('token', r.token);
     localStorage.setItem('expira', r.expira);
     localStorage.setItem('usuario', JSON.stringify(r.usuario));
