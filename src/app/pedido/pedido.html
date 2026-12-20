@@ -40,10 +40,10 @@
     } @else if (sinSesion()) {
       <div class="aviso" role="status">
         <p><strong>Para seguir con tu pedido tienes que registrarte.</strong></p>
-        <p>Tus platos se quedan guardados en el carrito.</p>
+        <p>Tus platos se guardan y, al registrarte, el pedido se envía solo y verás tu factura para pagar.</p>
         <div class="acciones">
-          <a routerLink="/registro" [queryParams]="{ volver: '/pedido' }" class="btn">Crear cuenta</a>
-          <a routerLink="/login" [queryParams]="{ volver: '/pedido' }" class="btn btn-sec">Ya tengo cuenta</a>
+          <a routerLink="/registro" [queryParams]="{ volver: '/pedido?auto=1' }" class="btn">Crear cuenta</a>
+          <a routerLink="/login" [queryParams]="{ volver: '/pedido?auto=1' }" class="btn btn-sec">Ya tengo cuenta</a>
         </div>
       </div>
     }
