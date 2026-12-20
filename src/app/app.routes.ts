@@ -9,6 +9,8 @@ import { Reporte } from './reporte/reporte';
 import { authGuard } from './auth.guard';
 import { rolGuard } from './rolguard';
 import { Panel } from './paginas/panel/panel';
+import { Registro } from './paginas/registro/registro';
+import { QrMesas } from './paginas/qr-mesas/qr-mesas';
 import { Mesero } from './paginas/mesero/mesero';
 import { Cocina } from './paginas/cocina/cocina';
 import { SinPermiso } from './paginas/sin-permiso/sin-permiso';
@@ -22,6 +24,8 @@ export const routes: Routes = [
   { path: 'menu', component: CartaP }, // el QR abre /menu?mesa=5
   { path: 'pedido', component: Pedido },
   { path: 'login', component: Login },
+  { path: 'registro', component: Registro },
+  { path: 'admin/qr', component: QrMesas, ...soloAdmin },
   { path: 'panel', component: Panel, canActivate: [authGuard, rolGuard], data: { roles: ['Administrador'] } },
   { path: 'mesero', component: Mesero, canActivate: [authGuard, rolGuard], data: { roles: ['Mesero'] } },
   { path: 'cocina', component: Cocina, canActivate: [authGuard, rolGuard], data: { roles: ['Cocina'] } },
