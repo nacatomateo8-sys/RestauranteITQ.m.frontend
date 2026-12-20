@@ -1,0 +1,13 @@
+<div class="selector-mesa">
+  @if (carrito.mesa(); as mesa) {
+    <p>Mesa <strong>{{ mesa }}</strong></p>
+    <button type="button" class="btn btn-sec" (click)="cambiar()">Cambiar mesa</button>
+  } @else {
+    <form (submit)="$event.preventDefault(); elegir(numero.value)">
+      <label for="numero-mesa">Número de mesa</label>
+      <input #numero id="numero-mesa" type="number" min="1" max="999" inputmode="numeric" required>
+      <button type="submit" class="btn">Elegir</button>
+    </form>
+    @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+  }
+</div>
