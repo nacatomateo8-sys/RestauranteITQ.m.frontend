@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../services/auth';
 
@@ -12,6 +12,7 @@ import { Auth } from '../../services/auth';
 export class Login {
   private auth = inject(Auth);
   private router = inject(Router);
+  private ruta = inject(ActivatedRoute);
 
   correo = '';
   password = '';
@@ -27,7 +28,11 @@ export class Login {
     this.auth.login(this.correo, this.password).subscribe({
       next: () => {
         this.cargando.set(false);
-        this.router.navigateByUrl(this.auth.inicio());
+        const volver = this.ruta.snapshot.queryParamMap.get('volver');
+        const destino = this.auth.rol() === 'Cliente' && volver?.startsWith('/') && !volver.startsWith('//')
+          ? volver
+          : this.auth.inicio();
+        this.router.navigateByUrl(destino);
       },
       error: (e) => {
         this.error.set(

@@ -5,6 +5,13 @@
       <p>Gracias por visitarnos. Un mesero pasará a la mesa {{ mesa() }} para confirmar el cobro.</p>
       <a routerLink="/carta" class="btn">Hacer un nuevo pedido</a>
     </section>
+  } @else if (!auth.usuario()) {
+    <section class="tarjeta">
+      <h1>Tu cuenta</h1>
+      <p>Para ver la factura de tu pedido y pagar tienes que iniciar sesión o registrarte.</p>
+      <a routerLink="/login" [queryParams]="{ volver: '/cuenta' }" class="btn">Iniciar sesión</a>
+      <a routerLink="/registro" [queryParams]="{ volver: '/cuenta' }" class="btn btn-sec">Crear cuenta</a>
+    </section>
   } @else if (!mesa() || pedidos().length === 0) {
     <section class="tarjeta">
       <h1>Sin pedidos pendientes</h1>

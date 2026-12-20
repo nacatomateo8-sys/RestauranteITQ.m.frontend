@@ -2,6 +2,7 @@ import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core
 import { isPlatformBrowser } from '@angular/common';
 import { ItemCarrito } from '../models/carrito';
 import { PedidoActivo } from '../models/pedido';
+import { Auth } from './auth';
 
 const CLAVE = 'cuenta-mesas';
 
@@ -19,11 +20,13 @@ export interface PedidoMesa {
   lineas: LineaCuenta[];
   creadoEn: string;
   pagado: boolean;
+  usuarioId?: number;
 }
 
 @Injectable({ providedIn: 'root' })
 export class Cuenta {
   private enNavegador = isPlatformBrowser(inject(PLATFORM_ID));
+  private auth = inject(Auth);
 
   pedidos = signal<PedidoMesa[]>(this.leer());
 
@@ -37,17 +40,23 @@ export class Cuenta {
       lineas: items.map(i => ({ nombre: i.plato.nombre, cantidad: i.cantidad, precio: i.plato.precio })),
       creadoEn: new Date().toISOString(),
       pagado: false,
+      usuarioId: this.auth.usuario()?.id,
     };
     this.guardar([...this.pedidos().filter(p => p.id !== nuevo.id), nuevo]);
   }
 
-  // Pedidos de la mesa que todavía no se pagan
+  // Pedidos de la mesa que todavía no se pagan y que pertenecen al cliente con sesión
   pendientes(mesa: number) {
-    return computed(() => this.pedidos().filter(p => p.mesa === mesa && !p.pagado));
+    return computed(() => this.pedidos().filter(p => this.esPendiente(p, mesa)));
   }
 
   hayPendientes(mesa: number): boolean {
-    return this.pedidos().some(p => p.mesa === mesa && !p.pagado);
+    return this.pedidos().some(p => this.esPendiente(p, mesa));
+  }
+
+  private esPendiente(p: PedidoMesa, mesa: number): boolean {
+    const usuario = this.auth.usuario();
+    return !!usuario && p.usuarioId === usuario.id && p.mesa === mesa && !p.pagado;
   }
 
   actualizarEstados(activos: PedidoActivo[]) {
@@ -65,7 +74,7 @@ export class Cuenta {
   }
 
   pagar(mesa: number) {
-    this.guardar(this.pedidos().map(p => (p.mesa === mesa ? { ...p, pagado: true } : p)));
+    this.guardar(this.pedidos().map(p => (this.esPendiente(p, mesa) ? { ...p, pagado: true } : p)));
   }
 
   private guardar(lista: PedidoMesa[]) {

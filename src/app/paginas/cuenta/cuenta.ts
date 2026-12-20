@@ -3,6 +3,7 @@ import { CurrencyPipe, DatePipe, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY } from 'rxjs';
+import { Auth } from '../../services/auth';
 import { Carrito } from '../../services/carrito';
 import { Cuenta as CuentaMesa } from '../../services/cuenta';
 import { PedidosApi } from '../../services/pedidos-api';
@@ -20,6 +21,7 @@ export class Cuenta {
   private carrito = inject(Carrito);
   private destruir = inject(DestroyRef);
   private cuentas = inject(CuentaMesa);
+  auth = inject(Auth);
 
   mesa = signal<number | null>(this.mesaInicial());
   ahora = signal(Date.now());
@@ -27,7 +29,10 @@ export class Cuenta {
 
   pedidos = computed(() => {
     const mesa = this.mesa();
-    return this.cuentas.pedidos().filter(p => p.mesa === mesa && !p.pagado);
+    const usuario = this.auth.usuario();
+    return this.cuentas
+      .pedidos()
+      .filter(p => !!usuario && p.usuarioId === usuario.id && p.mesa === mesa && !p.pagado);
   });
 
   total = computed(() => this.pedidos().reduce((suma, p) => suma + p.total, 0));
