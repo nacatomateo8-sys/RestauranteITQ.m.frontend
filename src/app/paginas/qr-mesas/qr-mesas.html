@@ -1,0 +1,34 @@
+<main class="qr">
+  <header class="cabecera">
+    <div>
+      <h1>QR de las mesas</h1>
+      <p>Cada código abre la carta con la mesa ya seleccionada.</p>
+    </div>
+
+    <form class="controles" (ngSubmit)="generar()">
+      <label for="cantidad">Número de mesas</label>
+      <input id="cantidad" type="number" name="cantidad" min="1" max="100"
+             [(ngModel)]="cantidad">
+      <button type="submit" class="btn" [disabled]="generando()">
+        {{ generando() ? 'Generando…' : 'Generar' }}
+      </button>
+      <button type="button" class="btn btn-sec" (click)="imprimir()"
+              [disabled]="codigos().length === 0">Imprimir</button>
+    </form>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+
+  <section class="rejilla">
+    @for (c of codigos(); track c.mesa) {
+      <article class="codigo">
+        <h2>Mesa {{ c.mesa }}</h2>
+        <img [src]="c.imagen" [alt]="'Código QR de la mesa ' + c.mesa" width="200" height="200">
+        <small>{{ c.url }}</small>
+        <a class="descargar" [href]="c.imagen" [download]="'mesa-' + c.mesa + '.png'">Descargar PNG</a>
+      </article>
+    }
+  </section>
+</main>
