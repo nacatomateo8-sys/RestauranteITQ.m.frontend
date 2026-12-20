@@ -4,15 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Carrito } from '../services/carrito';
 import { PedidosApi } from '../services/pedidos-api';
 import { NuevoPedido, PedidoActivo } from '../models/pedido';
-import { SelectorMesa } from '../selector-mesa/selector-mesa';   // junto a los otros import
-// ...
-imports: [RouterLink, CurrencyPipe, SelectorMesa],
-// ...
-this.error.set('Elige tu mesa o escanea el QR para enviar el pedido.');
+import { SelectorMesa } from '../selector-mesa/selector-mesa';
 
 @Component({
-  imports: [RouterLink, CurrencyPipe],
   selector: 'app-pedido',
+  imports: [RouterLink, CurrencyPipe, SelectorMesa],
   styleUrl: './pedido.css',
   templateUrl: './pedido.html',
 })
@@ -27,7 +23,7 @@ export class Pedido {
   enviar() {
     const mesa = this.carrito.mesa();
     if (!mesa) {
-      this.error.set('Escanea el QR de tu mesa para enviar el pedido.');
+      this.error.set('Elige tu mesa o escanea el QR para enviar el pedido.');
       return;
     }
 
