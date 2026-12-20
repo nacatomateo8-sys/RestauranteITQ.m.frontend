@@ -12,6 +12,10 @@
       <a routerLink="/reporte" routerLinkActive="activo">Reporte</a>
       <a routerLink="/admin/platos" routerLinkActive="activo">Platos</a>
     }
+    @if (auth.tieneRol('Cliente')) {
+      <a routerLink="/mi-mesa" routerLinkActive="activo">Mi mesa</a>
+      <a routerLink="/cuenta" routerLinkActive="activo">Mi cuenta</a>
+    }
     @if (auth.tieneRol('Mesero')) {
       <a routerLink="/mesero" routerLinkActive="activo">Mesero</a>
     }

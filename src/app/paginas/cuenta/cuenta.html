@@ -1,0 +1,59 @@
+<main class="cuenta">
+  @if (pagado()) {
+    <section class="tarjeta ok">
+      <h1>Pago registrado</h1>
+      <p>Gracias por visitarnos. Un mesero pasará a la mesa {{ mesa() }} para confirmar el cobro.</p>
+      <a routerLink="/carta" class="btn">Hacer un nuevo pedido</a>
+    </section>
+  } @else if (!mesa() || pedidos().length === 0) {
+    <section class="tarjeta">
+      <h1>Sin pedidos pendientes</h1>
+      <p>No hay pedidos por pagar{{ mesa() ? ' en la mesa ' + mesa() : '' }}. Escanea el QR de tu mesa para pedir.</p>
+      <a [routerLink]="'/menu'" [queryParams]="mesa() ? { mesa: mesa() } : null" class="btn">Ver la carta</a>
+    </section>
+  } @else {
+    <section class="tarjeta">
+      <header class="cabecera">
+        <p class="mesa">Mesa {{ mesa() }}</p>
+        <h1>Informe de tu pedido</h1>
+      </header>
+
+      <div class="tiempo" [class.listo]="listo()">
+        @if (listo()) {
+          <strong>Tu pedido está listo</strong>
+          <span>Si aún no te lo sirven, avisa al mesero.</span>
+        } @else {
+          <strong>Demora estimada: {{ estimadoMin() }} min</strong>
+          <span>
+            Transcurridos {{ transcurridoMin() }} min
+            @if (restanteMin() > 0) { · faltan unos {{ restanteMin() }} min } @else { · tu pedido está por salir }
+          </span>
+        }
+      </div>
+
+      @for (p of pedidos(); track p.id) {
+        <article class="pedido">
+          <div class="pedido-cab">
+            <span>Pedido #{{ p.id }} · {{ p.creadoEn | date: 'HH:mm' }}</span>
+            <span class="estado">{{ p.estado }}</span>
+          </div>
+          <ul>
+            @for (l of p.lineas; track l.nombre) {
+              <li>
+                <span>{{ l.cantidad }} × {{ l.nombre }}</span>
+                <span>{{ l.precio * l.cantidad | currency }}</span>
+              </li>
+            }
+          </ul>
+        </article>
+      }
+
+      <p class="total">Total a pagar <strong>{{ total() | currency }}</strong></p>
+
+      <div class="acciones">
+        <button type="button" class="btn" (click)="pagar()">Pagar</button>
+        <a routerLink="/carta" class="btn btn-sec">Pedir algo más</a>
+      </div>
+    </section>
+  }
+</main>
