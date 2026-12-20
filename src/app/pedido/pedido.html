@@ -35,8 +35,21 @@
 
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
+    @if (esPersonal()) {
+      <p class="aviso" role="status">Los pedidos los hacen los clientes desde su cuenta.</p>
+    } @else if (sinSesion()) {
+      <div class="aviso" role="status">
+        <p><strong>Para seguir con tu pedido tienes que registrarte.</strong></p>
+        <p>Tus platos se quedan guardados en el carrito.</p>
+        <div class="acciones">
+          <a routerLink="/registro" [queryParams]="{ volver: '/pedido' }" class="btn">Crear cuenta</a>
+          <a routerLink="/login" [queryParams]="{ volver: '/pedido' }" class="btn btn-sec">Ya tengo cuenta</a>
+        </div>
+      </div>
+    }
+
     <div class="acciones">
-      <button type="button" class="btn" (click)="enviar()" [disabled]="enviando() || !carrito.mesa()">
+      <button type="button" class="btn" (click)="enviar()" [disabled]="enviando() || !carrito.mesa() || sinSesion() || esPersonal()">
         {{ enviando() ? 'Enviando…' : 'Enviar a la cocina' }}
       </button>
       <button type="button" class="btn btn-sec" (click)="carrito.vaciar()">Vaciar</button>

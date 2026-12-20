@@ -4,7 +4,9 @@
   <div class="enlaces">
     <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
     <a routerLink="/carta" routerLinkActive="activo">Carta</a>
-    <a routerLink="/pedido" routerLinkActive="activo">Pedido @if (carrito.cantidad() > 0) { ({{ carrito.cantidad() }}) }</a>
+    @if (!auth.tieneRol('Administrador', 'Mesero', 'Cocina')) {
+      <a routerLink="/pedido" routerLinkActive="activo">Pedido @if (carrito.cantidad() > 0) { ({{ carrito.cantidad() }}) }</a>
+    }
         @if (auth.tieneRol('Administrador')) {
       <a routerLink="/panel" routerLinkActive="activo">Panel</a>
       <a routerLink="/admin/platos" routerLinkActive="activo">Nuevo plato</a>

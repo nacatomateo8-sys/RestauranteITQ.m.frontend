@@ -27,4 +27,13 @@
 }
 .lineas .x { border: none; color: #b91c1c; }
 .total { font-size: 1.2rem; color: #111; text-align: right; }
+.aviso {
+  margin: 1rem 0;
+  padding: 1rem;
+  border: 1px solid #fdba74;
+  border-radius: 12px;
+  background: #fff7ed;
+}
+.aviso p { margin: .25rem 0; color: var(--vino); }
+.aviso .acciones { justify-content: center; margin-top: .75rem; }
 .acciones { display: flex; gap: .75rem; justify-content: flex-end; }
