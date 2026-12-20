@@ -1,4 +1,12 @@
-export const environment = {
-  production: true,
-apiUrl: '/api'
-};
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://restaurantitq.runasp.net/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
