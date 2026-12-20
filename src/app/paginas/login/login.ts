@@ -29,8 +29,12 @@ export class Login {
         this.cargando.set(false);
         this.router.navigateByUrl(this.auth.inicio());
       },
-      error: () => {
-        this.error.set('Correo o contraseña incorrectos.');
+      error: (e) => {
+        this.error.set(
+          e.status === 0
+            ? 'No se pudo conectar con el servidor.'
+            : 'Correo o contraseña incorrectos.'
+        );
         this.cargando.set(false);
       },
     });
